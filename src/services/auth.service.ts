@@ -43,7 +43,7 @@ export class AuthService {
         map((res: APIResponseBase<LoginResponse>) => {
 
           if (!res || !res.data.token) {
-            return false
+            //return false
             throw new Error('Invalid login response');
           }
 
@@ -111,6 +111,15 @@ export class AuthService {
   setToken(token: string): void {
     this.storageService.setValueInStore(this.TOKEN_KEY, token);
   }
+
+  refreshToken(): Observable<any> {
+
+  return this.http.post<any>(
+    `${this.API_LOGIN}/refresh`,
+    {},
+    { withCredentials: true }
+  );
+}
 
   private getUserClainsFromToken(token: string): UserClaims | null {
     if (!token) {
