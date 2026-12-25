@@ -1,0 +1,207 @@
+<!--
+<div class="role-management">
+
+  <div class="header">
+    <div>
+      <h2>User & Role Management</h2>
+      <p>Manage users and their permissions.</p>
+    </div>
+  </div>
+
+
+  <div class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="loading">
+    Loading users...
+  </div>
+
+  
+  <table *ngIf="!loading">
+
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Assigned Roles</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let user of users">
+
+        <td>
+          {{ user.name }} {{ user.lastName }}
+        </td>
+
+        <td>
+          {{ user.email }}
+        </td>
+
+        <td>
+          <span
+            class="role-badge"
+            *ngFor="let role of user.roles">
+
+            {{ role.name }}
+
+          </span>
+
+          <span *ngIf="user.roles.length === 0">
+            No roles
+          </span>
+        </td>
+
+        <td>
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="editUser(user)">
+
+            <mat-icon>edit</mat-icon>
+            Edit Roles
+
+          </button>
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+
+  <div
+    class="edit-panel"
+    *ngIf="selectedUser">
+
+    <h3>
+      Manage Roles:
+      {{ selectedUser.name }}
+      {{ selectedUser.lastName }}
+    </h3>
+
+    <p>{{ selectedUser.email }}</p>
+
+    <h4>Available Roles</h4>
+
+    <div
+      class="role-option"
+      *ngFor="let role of roles">
+
+      <mat-checkbox
+        [checked]="hasRole(role.id)"
+        (change)="toggleRole(role.id, $event.checked)">
+
+        {{ role.name }}
+
+      </mat-checkbox>
+
+    </div>
+
+    <div class="actions">
+
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="saving"
+        (click)="saveRoles()">
+
+        {{ saving ? 'Saving...' : 'Save Changes' }}
+
+      </button>
+
+      <button
+        mat-button
+        (click)="cancelEdit()">
+
+        Cancel
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+-->
+
+
+<div class="role-management">
+
+  <div class="header">
+    <div>
+      <h2>User & Role Management</h2>
+      <p>Manage users and their permissions.</p>
+    </div>
+  </div>
+
+  <div class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="loading">
+    Loading users...
+  </div>
+
+  <table *ngIf="!loading">
+
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Assigned Roles</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users">
+
+        <td>
+          {{ user.name }} {{ user.lastName }}
+        </td>
+
+        <td>{{ user.email }}</td>
+
+        <td>
+          <span
+            class="role-badge"
+            *ngFor="let role of user.roles">
+            {{ role.name }}
+          </span>
+
+          <span *ngIf="user.roles.length === 0">
+            No roles
+          </span>
+        </td>
+
+        <td>
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="editUser(user)">
+
+            <mat-icon>edit</mat-icon>
+            Edit Roles
+
+          </button>
+        </td>
+
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>

@@ -10,6 +10,10 @@ import { authGuard } from '../guards/auth-guard';
 import { VehicleType } from './models/vehicle-type';
 import { MyRequestsComponent } from '../my-requests/my-requests';
 import { NotFoundComponent } from '../app/not-found/not-found';
+import { RoleManagementComponent } from '../app/role-management/role-management';
+import { adminGuard } from '../guards/admin.guard';
+import { AdminComponent } from './admin/admin';
+
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -18,7 +22,7 @@ export const routes: Routes = [
   {
     path: 'cars',
     component: VehicleListComponent,
-    canActivate: [authGuard],
+    canActivate: [authGuard, adminGuard],
     data: {
       vehicleTypeId: VehicleType.Car
     }
@@ -26,17 +30,39 @@ export const routes: Routes = [
   {
     path: 'trucks',
     component: VehicleListComponent,
-    canActivate: [authGuard],
+    canActivate: [authGuard, adminGuard],
     data: {
       vehicleTypeId: VehicleType.Truck
     }
   },
 
+  /*
+   {
+    path: 'dashboard/role-management',
+
+    component: RoleManagementComponent,
+
+    canActivate: [adminGuard]
+  },
+  */
+
+  {
+  path: 'dashboard',
+  component: AdminComponent,
+  canActivate: [authGuard, adminGuard],
+  children: [
+    {
+      path: 'role-management',
+      component: RoleManagementComponent,
+      canActivate: [adminGuard]
+    }
+  ]
+},
 
   {
     path: 'admin',
-    canActivate: [authGuard],
-    data: { role: 'Manager' },
+    canActivate: [authGuard, adminGuard],
+    data: { role: 'admin,manager' },
     loadComponent: () => import('./admin/admin').then(m => m.AdminComponent)
   },
 
@@ -48,14 +74,14 @@ export const routes: Routes = [
   {
     canActivate: [authGuard],
     data: {
-      role: 'Manager'
+      //role: 'Manager,admin'
     },
     path: 'my-requests',
     component: MyRequestsComponent
 
   },
 
-
+/*
 
   {
 
@@ -71,14 +97,46 @@ export const routes: Routes = [
     }
   },
 
+  */
+
+  /*
+  {
+  path: 'dashboard',
+  loadComponent: () =>
+    import('./admin/admin').then(m => m.AdminComponent),
+  canActivate: [authGuard],
+  children: [
+    {
+      path: 'role-management',
+      component: RoleManagementComponent,
+      canActivate: [adminGuard]
+    }
+  ]
+},
+*/
+
+/*
+{
+  path: 'dashboard',
+  component: AdminComponent,
+  canActivate: [authGuard],
+  children: [
+    {
+      path: 'role-management',
+      component: RoleManagementComponent,
+      canActivate: [adminGuard]
+    }
+  ]
+},
+*/
   {
      path: 'vehicles',
   loadComponent: () =>
     import('../app/not-found/not-found')
       .then(m => m.NotFoundComponent),
-  canActivate: [authGuard],
+  canActivate: [authGuard, adminGuard],
    data: {
-      role: 'Manager'
+      role: 'Manager,admin'
       
     }
   },
@@ -88,9 +146,9 @@ export const routes: Routes = [
   loadComponent: () =>
     import('../app/not-found/not-found')
       .then(m => m.NotFoundComponent),
-  canActivate: [authGuard],
+  canActivate: [authGuard, adminGuard],
    data: {
-      role: 'Manager'
+      role: 'Manager,admin'
       
     }
   },
@@ -100,7 +158,7 @@ export const routes: Routes = [
   loadComponent: () =>
     import('../app/not-found/not-found')
       .then(m => m.NotFoundComponent),
-  canActivate: [authGuard],
+  canActivate: [authGuard, adminGuard],
    data: {
       role: 'Manager'
       
@@ -112,9 +170,9 @@ export const routes: Routes = [
   loadComponent: () =>
     import('../app/not-found/not-found')
       .then(m => m.NotFoundComponent),
-  canActivate: [authGuard],
+  canActivate: [authGuard, adminGuard],
    data: {
-      role: 'Manager'
+      role: 'Managerm,admin'
       
     }
   },

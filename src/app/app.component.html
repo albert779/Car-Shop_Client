@@ -21,12 +21,14 @@
 
 }
 
+
 <div class="layout">
-<app-sidebar *ngIf="isManager()"></app-sidebar>
+<app-sidebar *ngIf="auth.hasRole('Admin') || auth.hasRole('Manager')"></app-sidebar>
 <main class="content">
 <router-outlet></router-outlet>
 </main>
 </div>
+
 
 
   <!--<router-outlet></router-outlet>-->

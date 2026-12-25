@@ -85,6 +85,7 @@ export const AuthInterceptor = (
 
           // Retry original request.
           const retryRequest = req.clone({
+            withCredentials: true,
             setHeaders: {
               Authorization: `Bearer ${response.token}`
             }

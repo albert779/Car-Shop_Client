@@ -14,6 +14,11 @@ interface UserClaims {
   id: string;
   "http://schemas.microsoft.com/ws/2008/06/identity/claims/role": string;
   roleId: string;
+
+ role?: string | string[];
+
+  
+
   exp: number;
   iss: string;
   aud: string;
@@ -34,6 +39,36 @@ export class AuthService {
 
   constructor(private http: HttpClient, private storageService: LocalStorageService) { }
 
+getRoles(): string[] {
+  const user = this.getUser();
+
+  if (!user) {
+    return [];
+  }
+
+  const roleClaim =
+    user['http://schemas.microsoft.com/ws/2008/06/identity/claims/role']
+    ?? user['http://schemas.microsoft.com/ws/2008/06/identity/claims/role']
+    ?? user.role;
+
+  if (!roleClaim) {
+    return [];
+  }
+
+  return Array.isArray(roleClaim) ? roleClaim : [roleClaim];
+}
+
+// Check role by name
+hasRole(roleName: string): boolean {
+  return this.getRoles().some(
+    role => role.toLowerCase() === roleName.toLowerCase()
+  );
+}
+
+// Check role by ID (legacy single-role check)
+hasRoleId(roleId: number): boolean {
+  return this.getRoleId() === roleId;
+}
 
   // ===== LOGIN =====
   login(credentials: { email: string; password: string }): Observable<boolean> {
@@ -97,9 +132,12 @@ export class AuthService {
     const roleIDString = userClaims.roleId;
     return Number(roleIDString);
   }
+
+  /*
   hasRole(roleId: number): boolean {
     return this.getRoleId() === roleId;
   }
+    */
 
   getUser(): UserClaims | null {
     const token = this.getToken();
@@ -136,6 +174,9 @@ export class AuthService {
     return payload;
 
 
+
+
+    
   }
 }
 
